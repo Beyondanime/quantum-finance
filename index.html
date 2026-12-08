@@ -25,101 +25,131 @@
   body {
     margin: 0; background: var(--bg); color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 15px; line-height: 1.5;
+    font-size: 16px; line-height: 1.6;
   }
   .num, td, .metric-val, .alloc-pct, .alloc-usd {
     font-variant-numeric: tabular-nums;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 64px; }
-  header { padding: 28px 0 8px; }
-  h1 { margin: 0; font-size: 30px; letter-spacing: -0.5px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px 64px; }
+  header { padding: 34px 0 6px; }
+  h1 { margin: 0; font-size: 32px; letter-spacing: -0.5px; }
   h1 .q { color: var(--accent-dim); }
-  .subtitle { color: var(--muted); margin: 6px 0 0; max-width: 720px; }
+  .subtitle { color: var(--muted); margin: 8px 0 0; max-width: 680px; font-size: 16.5px; }
   .databadge {
-    display: inline-block; margin-top: 12px; padding: 5px 10px;
+    display: inline-block; margin-top: 14px; padding: 5px 10px;
     border: 1px solid var(--border); border-radius: 999px;
     background: var(--card); color: var(--muted); font-size: 12.5px;
   }
   .databadge b { color: var(--text); font-weight: 600; }
-  section { margin-top: 22px; }
-  h2 { font-size: 18px; margin: 0 0 10px; letter-spacing: -0.2px; }
-  h3 { font-size: 14px; margin: 0 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  section { margin-top: 30px; }
+  h2 { font-size: 20px; margin: 0 0 10px; letter-spacing: -0.2px; }
+  h3 { font-size: 13px; margin: 0 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
   .card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 18px;
+    border-radius: 14px; padding: 20px 22px;
   }
-  .card + .card { margin-top: 14px; }
+  .card + .card { margin-top: 16px; }
   .muted { color: var(--muted); }
-  .small { font-size: 13px; }
+  .small { font-size: 13.5px; }
   .faint { color: var(--faint); }
+  .plain-note { color: var(--muted); font-size: 14.5px; margin: 0 0 12px; max-width: 720px; }
 
   /* controls */
-  .controls { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: flex-end; }
-  .field label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: flex-end; }
+  .field label { display: block; font-size: 14px; color: var(--text); font-weight: 600; margin-bottom: 6px; }
   .field input[type="number"] {
     background: var(--card2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 8px; padding: 9px 12px; font-size: 16px; width: 170px;
+    border-radius: 8px; padding: 11px 14px; font-size: 17px; width: 190px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   .field input[type="number"]:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
   .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
   .seg button {
     appearance: none; border: 0; background: var(--card2); color: var(--muted);
-    padding: 9px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+    padding: 11px 20px; font-size: 15px; font-weight: 600; cursor: pointer;
   }
   .seg button + button { border-left: 1px solid var(--border); }
   .seg button.active { background: var(--accent); color: #fff; }
   .seg button:hover:not(.active) { color: var(--text); }
-  .status { font-size: 13px; color: var(--faint); margin-top: 12px; min-height: 18px; }
+  .assets-line { font-size: 14px; color: var(--muted); margin: 16px 0 0; }
+  .assets-line b { color: var(--text); font-weight: 600; }
+  .status { font-size: 13px; color: var(--faint); margin-top: 10px; min-height: 18px; }
+
+  /* verdict hero — the answer first */
+  .verdict {
+    border: 1px solid #2b2154; background: #141126;
+    border-radius: 16px; padding: 24px 26px;
+  }
+  .verdict-head { font-size: 27px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.3; }
+  .verdict-body { margin: 12px 0 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+  .verdict-body b { color: #c9bfff; }
 
   /* portfolio cards */
-  .duel { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .duel { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 760px) { .duel { grid-template-columns: 1fr; } }
-  .pcard { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .pcard { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
   .pcard.qaoa { border-color: #3a2f7a; }
-  .pcard h2 { font-size: 17px; margin: 0; }
+  .cardhead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .pcard .tag {
-    display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em;
-    text-transform: uppercase; padding: 3px 8px; border-radius: 999px; margin-bottom: 8px;
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
   }
   .pcard.classical .tag { background: #1d2a4a; color: #7aa5ff; }
   .pcard.qaoa .tag { background: #2b2154; color: var(--accent-dim); }
-  .pcard .method { color: var(--muted); font-size: 13px; margin: 4px 0 14px; }
-  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
-  @media (max-width: 480px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
-  .metric { background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 11px; }
-  .metric-label { font-size: 11.5px; color: var(--muted); }
-  .metric-val { font-size: 18px; font-weight: 700; margin-top: 2px; }
+  .winpill {
+    display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
+    background: #0d2b1f; color: var(--green); border: 1px solid #1d5c3a;
+  }
+  .tech { font-size: 13px; color: var(--faint); margin-top: 10px; }
+  .pcard .method { color: var(--muted); font-size: 14.5px; margin: 8px 0 18px; line-height: 1.55; }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+  .metric { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 12px; }
+  .metric-label { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+  .metric-sub { font-size: 11px; color: var(--faint); font-weight: 400; }
+  .metric-val { font-size: 25px; font-weight: 800; margin-top: 6px; letter-spacing: -0.5px; }
   .metric-val.pos { color: var(--green); }
   .metric-val.neg { color: var(--red); }
+  @media (max-width: 480px) { .metric-val { font-size: 20px; } }
   .alloc { margin-top: 4px; }
-  .alloc-row { display: grid; grid-template-columns: 92px 1fr 52px 86px; gap: 8px; align-items: center; padding: 5px 0; font-size: 13.5px; }
-  .alloc-row .tick { font-weight: 600; white-space: nowrap; }
+  .alloc-row { display: grid; grid-template-columns: minmax(110px, 150px) 1fr 54px 90px; gap: 10px; align-items: center; padding: 8px 0; font-size: 14px; }
+  @media (max-width: 480px) {
+    .alloc-row { grid-template-columns: minmax(96px, 120px) 1fr 48px 78px; font-size: 13px; }
+  }
+  .alloc-row .tick { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .alloc-row .tick .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
-  .alloc-bar { height: 8px; background: var(--card2); border-radius: 4px; overflow: hidden; }
-  .alloc-bar > div { height: 100%; border-radius: 4px; }
-  .alloc-pct { text-align: right; }
+  .alloc-row .tick .sym { color: var(--faint); font-weight: 500; font-size: 12px; margin-left: 2px; }
+  .alloc-bar { height: 12px; background: var(--card2); border-radius: 6px; overflow: hidden; }
+  .alloc-bar > div { height: 100%; border-radius: 6px; }
+  .alloc-pct { text-align: right; font-weight: 700; }
   .alloc-usd { text-align: right; color: var(--muted); }
   .alloc-zero { color: var(--faint); }
-  .qnote { font-size: 13px; color: var(--muted); margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
+  .qnote { font-size: 13.5px; color: var(--muted); margin-top: 14px; border-top: 1px solid var(--border); padding-top: 14px; line-height: 1.55; }
   .qnote b { color: var(--text); }
-  .topstates { margin: 8px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--muted); }
-  .topstates li { padding: 2px 0; }
+  .topstates { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+  .topstates li { padding: 3px 0; }
   .topstates .num { color: var(--text); }
 
-  /* who won */
-  .verdict {
-    border: 1px solid #2b2154; background: #141126;
-    border-radius: 12px; padding: 16px 18px; font-size: 15px;
-  }
-  .verdict b { color: #c9bfff; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  /* comparison table */
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: right; padding: 10px 12px; border-bottom: 1px solid var(--border); }
   th:first-child, td:first-child { text-align: left; }
   th { color: var(--muted); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; }
   td.win { color: var(--green); font-weight: 700; }
   .pos { color: var(--green); } .neg { color: var(--red); }
+
+  /* details — progressive disclosure */
+  details.details { margin-top: 30px; }
+  details.details summary {
+    cursor: pointer; font-size: 16.5px; font-weight: 700; list-style: none;
+    padding: 16px 20px; background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  }
+  details.details summary::-webkit-details-marker { display: none; }
+  details.details summary::after { content: '+'; float: right; color: var(--muted); font-size: 20px; line-height: 1; }
+  details.details[open ] summary::after { content: '–'; }
+  details.details summary:hover { border-color: var(--accent); }
+  details.details section { margin-top: 28px; }
 
   /* frontier */
   .frontier-wrap { overflow-x: auto; }
@@ -138,8 +168,8 @@
   /* methodology + footer */
   .method p { color: var(--muted); margin: 6px 0; }
   .method code { background: var(--card2); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; font-size: 12.5px; color: var(--text); }
-  footer { margin-top: 34px; border-top: 1px solid var(--border); padding-top: 16px; color: var(--faint); font-size: 13px; }
-  footer p { margin: 5px 0; }
+  footer { margin-top: 36px; border-top: 1px solid var(--border); padding-top: 16px; color: var(--faint); font-size: 13.5px; }
+  footer p { margin: 6px 0; }
   .error { color: var(--red); }
   a { color: var(--accent-dim); }
 </style>
@@ -148,7 +178,7 @@
 <div class="wrap">
   <header>
     <h1>Quantum <span class="q">Finance</span> Analytics</h1>
-    <p class="subtitle">Classical vs quantum portfolio optimization on the same real market data — a research comparison. At five assets, classical optimization wins or ties; the quantum run here is a simulator, not an edge.</p>
+    <p class="subtitle">A $10,000 example portfolio, optimized two ways — the classic way and a quantum way — on real market data. A research comparison, not a way to pick winning stocks.</p>
     <div class="databadge" id="databadge">Loading market data…</div>
   </header>
 
@@ -156,24 +186,25 @@
     <div class="card">
       <div class="controls">
         <div class="field">
-          <label for="amount">Investment amount (USD)</label>
+          <label for="amount">How much are you investing? (USD)</label>
           <input type="number" id="amount" value="10000" min="100" step="100" inputmode="numeric">
         </div>
         <div class="field">
-          <label>Risk tolerance</label>
+          <label>How much risk are you comfortable with?</label>
           <div class="seg" id="riskSeg" role="group" aria-label="Risk tolerance">
             <button data-risk="low">Low</button>
             <button data-risk="medium" class="active">Medium</button>
             <button data-risk="high">High</button>
           </div>
         </div>
-        <div class="field">
-          <label>Assets (fixed for this first slice)</label>
-          <div class="small" style="padding:9px 0">AAPL · MSFT · NVDA · SPY · IEF</div>
-        </div>
       </div>
+      <p class="assets-line">What's in it: <b>Apple (AAPL) · Microsoft (MSFT) · Nvidia (NVDA) · S&amp;P 500 (SPY) · Treasury bonds (IEF)</b></p>
       <div class="status" id="status"></div>
     </div>
+  </section>
+
+  <section aria-label="Verdict">
+    <div class="verdict" id="verdict"></div>
   </section>
 
   <section aria-label="Portfolios">
@@ -183,51 +214,63 @@
     </div>
   </section>
 
-  <section aria-label="Who won">
-    <h2>Who won?</h2>
-    <div class="card" style="margin-bottom:12px">
+  <section aria-label="How they compare">
+    <h2>How they compare</h2>
+    <p class="plain-note">Sharpe ratio = return for the risk you take. Volatility = how much the value swings. Max drawdown = the worst drop from a peak.</p>
+    <div class="card">
       <div id="compareTable"></div>
     </div>
-    <div class="verdict" id="verdict"></div>
   </section>
 
-  <section aria-label="Efficient frontier">
-    <h2>Efficient frontier</h2>
-    <div class="card">
-      <div class="frontier-wrap" id="frontier"></div>
-      <div class="legend" id="frontierLegend"></div>
-      <p class="small muted" style="margin:12px 0 0">Every dot is a random portfolio (60,000 sampled). The line is the efficient frontier: the best return available at each level of risk. The classical optimum sits on it by construction; the QAOA portfolio is plotted where it lands.</p>
-    </div>
-  </section>
+  <details class="details" id="details">
+    <summary>See the details</summary>
 
-  <section aria-label="Historical data">
-    <h2>Historical data</h2>
-    <div class="card">
-      <h3>Per-asset stats <span class="faint" id="statsRange"></span></h3>
-      <div style="overflow-x:auto"><table id="statsTable"></table></div>
-      <h3 style="margin-top:18px">Correlation of daily returns</h3>
-      <div style="overflow-x:auto"><div class="corr" id="corrGrid"></div></div>
-      <p class="small muted" style="margin:12px 0 0">Annualized from daily simple returns (×252 trading days). Max drawdown is the largest peak-to-trough fall of the asset's price over the period.</p>
-    </div>
-  </section>
+    <section aria-label="Efficient frontier">
+      <h2>The full picture: return vs risk</h2>
+      <div class="card">
+        <p class="plain-note" style="margin-top:0">Each dot is a possible mix of the five investments. The purple line shows the best return you can get at each level of risk. The classic optimum sits on the line; the quantum portfolio is plotted where it lands.</p>
+        <div class="frontier-wrap" id="frontier"></div>
+        <div class="legend" id="frontierLegend"></div>
+      </div>
+    </section>
 
-  <section class="method" aria-label="Methodology">
-    <h2>How it works</h2>
-    <div class="card">
-      <h3>Classical — Markowitz mean-variance</h3>
-      <p>From the historical daily returns we compute each asset's mean return and the covariance matrix. The optimizer searches the full continuous weight space (random Dirichlet portfolios + a hill-climb refinement) for the best risk-adjusted portfolio: <b style="color:var(--text)">max-Sharpe</b> at Medium risk, <b style="color:var(--text)">min-variance</b> at Low risk, <b style="color:var(--text)">max-return</b> at High risk. The efficient frontier is the set of minimum-volatility portfolios across target returns.</p>
-      <h3 style="margin-top:16px">Quantum — QAOA on a 5-qubit simulator</h3>
-      <p>One qubit per asset. The portfolio problem is encoded as a QUBO — maximize expected return, minus a risk penalty (variance), minus a penalty for picking the wrong number of assets:</p>
-      <p><code>f(x) = (1/k)·Σ μᵢxᵢ − λ·(1/k²)·Σ Σᵢⱼxᵢxⱼ − P·(Σxᵢ − k)²</code></p>
-      <p>where <code>xᵢ ∈ {0,1}</code> is include/exclude, <code>λ</code> is the risk penalty (2.0 / 1.0 / 0.5 for Low / Medium / High), <code>k</code> is the target asset count (4 / 3 / 2), and <code>P = 0.2</code>. QAOA runs <code>p = 3</code> layers of a cost unitary and an X-mixer on a statevector simulator; the angles are optimized by grid search + Nelder-Mead. The circuit outputs a <i>distribution</i> over subsets — the energy gaps are small, so no single subset dominates (the winning subset typically holds only ~10–20% probability). As on real hardware, we take the best-scoring subset among the most probable states. The selected subset is then <b style="color:var(--text)">equal-weighted</b> — QAOA picks <i>which</i> assets, not how much of each.</p>
-      <h3 style="margin-top:16px">Why classical wins here</h3>
-      <p>The classical optimizer searches every weight combination (a continuous 5-dimensional space). QAOA only chooses a subset and equal-weights it — a much smaller search space. At five assets the classical problem solves in milliseconds, so there is no room for a quantum speedup to show up. The interesting question is whether QAOA scales to larger, messier problems — that is what this comparison is for.</p>
-    </div>
-  </section>
+    <section aria-label="Historical data">
+      <h2>The numbers behind it</h2>
+      <div class="card">
+        <h3>How each investment has done <span class="faint" id="statsRange"></span></h3>
+        <div style="overflow-x:auto"><table id="statsTable"></table></div>
+        <h3 style="margin-top:18px">How they move together</h3>
+        <p class="small muted" style="margin:0 0 10px">1 means they move in the same direction, −1 means opposite, 0 means unrelated. Treasury bonds barely move with stocks, which is why they steady a portfolio.</p>
+        <div style="overflow-x:auto"><div class="corr" id="corrGrid"></div></div>
+        <p class="small muted" style="margin:12px 0 0">Annualized from daily returns (×252 trading days). Worst drop is the largest fall from a peak over the period.</p>
+      </div>
+    </section>
+
+    <section aria-label="What the quantum run sampled">
+      <h2>What the quantum run sampled</h2>
+      <div class="card" id="qaoaTopStates"></div>
+    </section>
+
+    <section class="method" aria-label="Methodology">
+      <h2>How it works</h2>
+      <div class="card">
+        <h3>The classic method</h3>
+        <p>We look at how each investment has moved day to day, then search every possible mix to find the best one for your risk level. At Medium risk it picks the mix with the best return for the risk (max Sharpe). At Low risk it picks the steadiest mix (min variance). At High risk it picks the highest expected return.</p>
+        <h3 style="margin-top:16px">The quantum method</h3>
+        <p>One qubit per investment. The problem is turned into a quantum puzzle (a QUBO) that rewards return and penalizes risk:</p>
+        <p><code>f(x) = (1/k)·Σ μᵢxᵢ − λ·(1/k²)·Σ Σᵢⱼxᵢxⱼ − P·(Σxᵢ − k)²</code></p>
+        <p>where <code>xᵢ ∈ {0,1}</code> is include/exclude, <code>λ</code> is the risk penalty (2.0 / 1.0 / 0.5 for Low / Medium / High), <code>k</code> is the target number of investments (4 / 3 / 2), and <code>P = 0.2</code>. QAOA runs <code>p = 3</code> layers on a statevector simulator; the angles are tuned by grid search + Nelder-Mead. The circuit outputs a spread of likely mixes — no single mix dominates (the winning mix typically holds only ~10–20% probability). As on real hardware, we take the best-scoring mix among the most likely ones. The chosen mix is then <b style="color:var(--text)">equal-weighted</b> — the quantum method picks <i>which</i> investments, not how much of each.</p>
+        <h3 style="margin-top:16px">Why the classic method wins here</h3>
+        <p>The classic method searches every mix (a continuous range of weights). The quantum method only picks which investments to include and splits evenly — a much smaller search. With five investments the classic problem solves in milliseconds, so there is no room for a quantum speedup to show up. The interesting question is whether the quantum approach scales to bigger, messier problems — that is what this comparison is for.</p>
+      </div>
+    </section>
+  </details>
 
   <footer>
-    <p><b style="color:var(--muted)">Disclaimers.</b> The QAOA run uses a software statevector simulator, not real quantum hardware. This site is a research and learning tool, not investment advice, and not a trading signal. Past performance does not predict future results. All figures are computed from the historical data shown above; the risk-free rate used for Sharpe ratios is 4.0%, an assumption, not a market quote. Treasury bonds are represented by the IEF ETF (iShares 7–10 Year Treasury Bond ETF).</p>
-    <p>Data: Yahoo Finance. Built with $0 of infrastructure — static HTML/CSS/JS, no backend, no accounts, no tracking.</p>
+    <p>The quantum run uses a software simulator, not real quantum hardware.</p>
+    <p>This is a research and learning tool — not investment advice. Past performance doesn't predict future results.</p>
+    <p>Treasury bonds are represented by the IEF ETF. The risk-free rate used for Sharpe ratios is 4.0%, an assumption, not a market quote.</p>
+    <p>Data: Yahoo Finance, Dec 9, 2024 → Dec 7, 2026. Built with $0 of infrastructure — no backend, no accounts, no tracking.</p>
   </footer>
 </div>
 

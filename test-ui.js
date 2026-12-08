@@ -89,6 +89,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check('Medium Sharpe winner is Classical', winnerOf(table, 'Sharpe ratio') === 'Classical');
   check('Medium Expected return winner is Classical', winnerOf(table, 'Expected return') === 'Classical');
   check('Medium Volatility winner is QAOA (lower)', winnerOf(table, 'Volatility') === 'QAOA');
+  // Regression: the drawdown claim must follow the drawdown comparison,
+  // not the volatility comparison. Medium: QAOA shallower (-16.60% vs
+  // -30.27%) and less volatile -> "smaller drawdown".
+  check('Medium verdict: QAOA less volatile + smaller drawdown',
+    verdict.includes('less volatile') && verdict.includes('smaller drawdown'),
+    verdict.replace(/<[^>]+>/g, '').slice(0, 200));
   const frontier = getEl('frontier').innerHTML;
   check('frontier SVG rendered', frontier.includes('<svg') && frontier.includes('polyline') && frontier.includes('circle'));
   const stats = getEl('statsTable').innerHTML;
@@ -113,6 +119,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check('Low Sharpe winner is QAOA', winnerOf(tableLow, 'Sharpe ratio') === 'QAOA');
   check('Low Expected return winner is QAOA', winnerOf(tableLow, 'Expected return') === 'QAOA');
   check('Low Volatility winner is Classical (lower)', winnerOf(tableLow, 'Volatility') === 'Classical');
+  // Low: QAOA deeper drawdown (-17.66% vs -4.88%) and more volatile ->
+  // "bigger drawdown". (Drawdown claim follows drawdown, not volatility.)
+  check('Low verdict: QAOA more volatile + bigger drawdown',
+    verdictLow.includes('more volatile') && verdictLow.includes('bigger drawdown'),
+    verdictLow.replace(/<[^>]+>/g, '').slice(0, 200));
 
   riskSeg.dispatch('click', { target: riskButtons[2] }); // high
   await sleep(800);
@@ -129,6 +140,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check('High Sharpe winner is Classical', winnerOf(tableHigh, 'Sharpe ratio') === 'Classical');
   check('High Expected return winner is Classical', winnerOf(tableHigh, 'Expected return') === 'Classical');
   check('High Volatility winner is QAOA (lower)', winnerOf(tableHigh, 'Volatility') === 'QAOA');
+  // High: QAOA shallower (-25.53% vs -33.36%) and less volatile ->
+  // "smaller drawdown".
+  check('High verdict: QAOA less volatile + smaller drawdown',
+    verdictHigh.includes('less volatile') && verdictHigh.includes('smaller drawdown'),
+    verdictHigh.replace(/<[^>]+>/g, '').slice(0, 200));
 
   // Exercise the amount input.
   const amount = getEl('amount');

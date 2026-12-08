@@ -5,6 +5,7 @@
   'use strict';
 
   var ASSET_COLOR = { AAPL: '#e5e7eb', MSFT: '#60a5fa', NVDA: '#4ade80', SPY: '#8b7cff', IEF: '#fbbf24' };
+  var ASSET_NAME = { AAPL: 'Apple', MSFT: 'Microsoft', NVDA: 'Nvidia', SPY: 'S&P 500', IEF: 'Treasury bonds' };
   var CLASSICAL_NAME = { low: 'Min-Variance', medium: 'Max-Sharpe', high: 'Max-Return' };
 
   var state = {
@@ -32,7 +33,7 @@
       var usd = wi * amount;
       var rowCls = wi === 0 ? ' alloc-zero' : '';
       return '<div class="alloc-row' + rowCls + '">' +
-        '<span class="tick"><span class="dot" style="background:' + ASSET_COLOR[t] + '"></span>' + t + '</span>' +
+        '<span class="tick"><span class="dot" style="background:' + ASSET_COLOR[t] + '"></span>' + ASSET_NAME[t] + ' <span class="sym">' + t + '</span></span>' +
         '<span class="alloc-bar"><div style="width:' + (wi * 100).toFixed(1) + '%;background:' + ASSET_COLOR[t] + '"></div></span>' +
         '<span class="alloc-pct">' + (wi * 100).toFixed(1) + '%</span>' +
         '<span class="alloc-usd" data-asset="' + t + '">' + money(usd) + '</span>' +
@@ -41,15 +42,16 @@
   }
 
   function metricsHTML(m) {
-    function cell(label, val, cls) {
-      return '<div class="metric"><div class="metric-label">' + label + '</div>' +
+    // Three big numbers, plain labels; the technical term stays in small text.
+    function cell(label, sub, val, cls) {
+      return '<div class="metric"><div class="metric-label">' + label +
+        (sub ? ' <span class="metric-sub">(' + sub + ')</span>' : '') + '</div>' +
         '<div class="metric-val' + (cls ? ' ' + cls : '') + '">' + val + '</div></div>';
     }
     return '<div class="metrics">' +
-      cell('Expected return', pct(m.ret), m.ret >= 0 ? 'pos' : 'neg') +
-      cell('Volatility', pct(m.vol)) +
-      cell('Sharpe', m.sharpe.toFixed(2), m.sharpe >= 0 ? 'pos' : 'neg') +
-      cell('Max drawdown', pct(m.maxDD), 'neg') +
+      cell('Expected return', 'per year', pct(m.ret), m.ret >= 0 ? 'pos' : 'neg') +
+      cell('Return for the risk', 'Sharpe ratio', m.sharpe.toFixed(2), m.sharpe >= 0 ? 'pos' : 'neg') +
+      cell('Worst drop', 'max drawdown', pct(m.maxDD), 'neg') +
       '</div>';
   }
 
@@ -58,34 +60,35 @@
     var c = state.cur;
     var risk = QFA.RISK[state.risk];
     var clsName = CLASSICAL_NAME[state.risk];
+    // Winner on return-for-risk (Sharpe). The verdict hero explains the
+    // Low-risk nuance (classical here is min-variance, not max-Sharpe).
+    var clsWin = c.classicalM.sharpe > c.qaoaM.sharpe + 1e-9;
+    var qaoaWin = c.qaoaM.sharpe > c.classicalM.sharpe + 1e-9;
     $('classicalCard').innerHTML =
-      '<span class="tag">Classical</span>' +
-      '<h2>Markowitz — ' + clsName + '</h2>' +
-      '<p class="method">Mean-variance optimization over the full continuous weight space. ' +
-      (state.risk === 'low' ? 'Lowest-volatility portfolio on the frontier.' :
-       state.risk === 'medium' ? 'Best risk-adjusted return (max Sharpe) on the frontier.' :
-       'Highest expected return on the frontier — 100% in the top asset.') + '</p>' +
+      '<div class="cardhead"><span class="tag">Classic method</span>' + (clsWin ? '<span class="winpill">Winner</span>' : '') + '</div>' +
+      '<div class="tech">Markowitz · ' + clsName + '</div>' +
+      '<p class="method">Tries every possible mix of the five investments and picks the best one for your risk level.</p>' +
       metricsHTML(c.classicalM) +
       '<div class="alloc">' + allocRowsHTML(c.classicalW, state.amount) + '</div>';
 
-    var selNames = state.tickers.filter(function (t, i) { return c.qaoaSel.bits[i]; }).join(', ');
+    var selNames = state.tickers.filter(function (t, i) { return c.qaoaSel.bits[i]; }).map(function (t) { return ASSET_NAME[t]; }).join(', ');
+    var modeNames = state.tickers.filter(function (t, i) { return c.qaoaSel.modeBits[i]; }).map(function (t) { return ASSET_NAME[t]; }).join(', ') || 'none';
     var topList = c.qaoaSel.topStates.map(function (s) {
-      var names = state.tickers.filter(function (t, i) { return s.bits[i]; }).join(', ') || '∅';
+      var names = state.tickers.filter(function (t, i) { return s.bits[i]; }).map(function (t) { return ASSET_NAME[t]; }).join(', ') || 'none';
       return '<li><span class="num">' + (s.prob * 100).toFixed(1) + '%</span> — ' + names + '</li>';
     }).join('');
     $('qaoaCard').innerHTML =
-      '<span class="tag">Quantum · simulator</span>' +
-      '<h2>QAOA — p=' + c.qaoaSel.layers + ', 5 qubits</h2>' +
-      '<p class="method">Subset selection by QAOA on a statevector simulator, then equal-weighted. ' +
-      'QAOA picks <i>which</i> assets — not how much of each.</p>' +
+      '<div class="cardhead"><span class="tag">Quantum method</span>' + (qaoaWin ? '<span class="winpill">Winner</span>' : '') + '</div>' +
+      '<div class="tech">QAOA · p=' + c.qaoaSel.layers + ', 5 qubits · simulator</div>' +
+      '<p class="method">The quantum method picks which investments to include, then splits your money evenly between them.</p>' +
       metricsHTML(c.qaoaM) +
       '<div class="alloc">' + allocRowsHTML(c.qaoaW, state.amount) + '</div>' +
-      '<div class="qnote">Selected subset: <b>' + selNames + '</b> · QAOA probability <b>' +
-      (c.qaoaSel.prob * 100).toFixed(1) + '%</b> (best of the most probable samples). ' +
-      'Most-probable single subset: <b>' +
-      state.tickers.filter(function (t, i) { return c.qaoaSel.modeBits[i]; }).join(', ') +
-      '</b> at ' + (c.qaoaSel.modeProb * 100).toFixed(1) + '%.</div>' +
-      '<ul class="topstates">Top sampled subsets: ' + topList + '</ul>';
+      '<div class="qnote">Quantum picked: <b>' + selNames + '</b> · it was <b>' +
+      (c.qaoaSel.prob * 100).toFixed(1) + '%</b> sure about this mix.</div>';
+    $('qaoaTopStates').innerHTML =
+      '<p class="small muted" style="margin-top:0">The quantum run doesn\u2019t give one clear answer — it gives a spread of likely mixes. We take the best-scoring mix among the most likely ones.</p>' +
+      '<p class="small">Most likely single mix: <b>' + modeNames + '</b> at ' + (c.qaoaSel.modeProb * 100).toFixed(1) + '%.</p>' +
+      '<ul class="topstates">' + topList + '</ul>';
   }
 
   /* ---------- comparison + verdict ---------- */
@@ -117,15 +120,32 @@
     } else {
       parts.push('<b>It is a tie on Sharpe</b> — both ' + c.sharpe.toFixed(2) + '.');
     }
-    if (q.vol < c.vol) {
-      parts.push('QAOA\u2019s portfolio is less volatile (' + pct(q.vol) + ' vs ' + pct(c.vol) + ') with a smaller drawdown (' + pct(q.maxDD) + ' vs ' + pct(c.maxDD) + '), but it earns less for the risk it takes.');
-    } else {
-      parts.push('QAOA\u2019s portfolio is more volatile (' + pct(q.vol) + ' vs ' + pct(c.vol) + ') and draws down further (' + pct(q.maxDD) + ' vs ' + pct(c.maxDD) + ').');
-    }
+    // Volatility and drawdown are separate facts — each claim is
+    // conditioned on its own comparison, never on the other one.
+    // (Fix: the old sentence tied the "smaller drawdown" claim to the
+    // volatility comparison; maxDD is stored negative, so "shallower"
+    // means the larger, less-negative value.)
+    var volPhrase = q.vol < c.vol
+      ? 'less volatile (' + pct(q.vol) + ' vs ' + pct(c.vol) + ')'
+      : 'more volatile (' + pct(q.vol) + ' vs ' + pct(c.vol) + ')';
+    var ddPhrase = q.maxDD > c.maxDD
+      ? 'a smaller drawdown (' + pct(q.maxDD) + ' vs ' + pct(c.maxDD) + ')'
+      : 'a bigger drawdown (' + pct(q.maxDD) + ' vs ' + pct(c.maxDD) + ')';
+    var second = 'QAOA\u2019s portfolio is ' + volPhrase + ' with ' + ddPhrase + '.';
+    if (q.sharpe < c.sharpe - 1e-9) second += ' It earns less for the risk it takes.';
+    parts.push(second);
     parts.push('Best Sharpe available (classical max-Sharpe): <b>' + state.classical.maxSharpeM.sharpe.toFixed(2) +
       '</b>. QAOA\u2019s best across all risk levels: <b>' + state.qaoaBest.toFixed(2) +
       '</b>. Classical searches every weight combination; QAOA only picks which assets to include and equal-weights them. At five assets, classical wins or ties — this is a research comparison, not an edge.');
-    $('verdict').innerHTML = parts.join(' ');
+    // Lead with the answer: the first sentence is the headline, the rest
+    // is supporting detail.
+    var first = parts[0];
+    var dotIdx = first.indexOf('. ');
+    var headline = dotIdx === -1 ? first : first.slice(0, dotIdx + 1);
+    var bodyParts = (dotIdx === -1 ? [] : [first.slice(dotIdx + 2)]).concat(parts.slice(1));
+    $('verdict').innerHTML =
+      '<div class="verdict-head">' + headline.replace(/<\/?b>/g, '') + '</div>' +
+      '<p class="verdict-body">' + bodyParts.join(' ') + '</p>';
   }
 
   /* ---------- frontier chart ---------- */
@@ -153,8 +173,8 @@
       s += '<line x1="' + ML + '" y1="' + Y(r) + '" x2="' + (W - MR) + '" y2="' + Y(r) + '" stroke="#1e2532" stroke-width="1"/>';
       s += '<text x="' + (ML - 8) + '" y="' + (Y(r) + 4) + '" fill="#8b93a3" font-size="11" text-anchor="end">' + Math.round(r * 100) + '%</text>';
     });
-    s += '<text x="' + ((W - ML - MR) / 2 + ML) + '" y="' + (H - 6) + '" fill="#8b93a3" font-size="12" text-anchor="middle">Volatility (annualized)</text>';
-    s += '<text x="14" y="' + ((H - MT - MB) / 2 + MT) + '" fill="#8b93a3" font-size="12" text-anchor="middle" transform="rotate(-90 14 ' + ((H - MT - MB) / 2 + MT) + ')">Expected return (annualized)</text>';
+    s += '<text x="' + ((W - ML - MR) / 2 + ML) + '" y="' + (H - 6) + '" fill="#8b93a3" font-size="12" text-anchor="middle">Risk — how much it swings</text>';
+    s += '<text x="14" y="' + ((H - MT - MB) / 2 + MT) + '" fill="#8b93a3" font-size="12" text-anchor="middle" transform="rotate(-90 14 ' + ((H - MT - MB) / 2 + MT) + ')">Expected return</text>';
     // cloud (subsampled)
     var step = Math.max(1, Math.floor(cloud.length / 1500));
     for (var i = 0; i < cloud.length; i += step) {
@@ -183,11 +203,11 @@
     s += '</svg>';
     $('frontier').innerHTML = s;
     $('frontierLegend').innerHTML =
-      '<span><span class="sw" style="background:#60a5fa"></span>Min-variance</span>' +
-      '<span><span class="sw" style="background:#fbbf24"></span>Max-Sharpe</span>' +
-      '<span><span class="sw" style="background:#4ade80"></span>Max-return</span>' +
-      '<span><span class="sw" style="background:#6d5cff;border:2px solid #6d5cff"></span>Classical (selected)</span>' +
-      '<span><span class="sw" style="background:#fbbf24;transform:rotate(45deg);border-radius:2px"></span>QAOA</span>';
+      '<span><span class="sw" style="background:#60a5fa"></span>Steadiest mix</span>' +
+      '<span><span class="sw" style="background:#fbbf24"></span>Best return for the risk</span>' +
+      '<span><span class="sw" style="background:#4ade80"></span>Highest return</span>' +
+      '<span><span class="sw" style="background:#6d5cff;border:2px solid #6d5cff"></span>Classic (this portfolio)</span>' +
+      '<span><span class="sw" style="background:#fbbf24;transform:rotate(45deg);border-radius:2px"></span>Quantum</span>';
   }
 
   /* ---------- historical data ---------- */
@@ -246,8 +266,7 @@
     renderCards();
     renderCompare();
     renderFrontier();
-    $('status').textContent = 'Computed in ' + ms + ' ms · Classical: ' + CLASSICAL_NAME[state.risk] +
-      ' · QAOA: p=' + sel.layers + ', 5 qubits, λ=' + risk.lam + ', target ' + risk.k + ' assets · Risk-free rate 4.0% (assumption)';
+    $('status').textContent = 'Computed in ' + ms + ' ms · Based on real market data, Dec 9, 2024 → Dec 7, 2026 · Yahoo Finance';
   }
 
   function updateDollars() {
