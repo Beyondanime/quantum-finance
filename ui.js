@@ -104,7 +104,7 @@
       row('Sharpe ratio', c.sharpe, q.sharpe, function (v) { return v.toFixed(2); }, true) +
       row('Expected return', c.ret, q.ret, function (v) { return pct(v); }, true) +
       row('Volatility', c.vol, q.vol, function (v) { return pct(v); }, false) +
-      row('Max drawdown', c.maxDD, q.maxDD, function (v) { return pct(v); }, false) +
+      row('Max drawdown', c.maxDD, q.maxDD, function (v) { return pct(v); }, true) + // maxDD is stored negative: less negative (larger) = shallower drawdown wins
       '</tbody></table>';
 
     var parts = [];

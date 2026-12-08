@@ -58,6 +58,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     console.log((ok ? 'PASS' : 'FAIL') + '  ' + name + (detail ? '  — ' + detail : ''));
     if (!ok) failures++;
   };
+  // Winner cell for a metric row in the comparison table HTML.
+  function winnerOf(tableHtml, label) {
+    var esc = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var m = tableHtml.match(new RegExp('<tr><td>' + esc + '</td><td[^>]*>[^<]*</td><td[^>]*>[^<]*</td><td>([^<]*)</td></tr>'));
+    return m ? m[1] : null;
+  }
   await sleep(1500); // let init + first recompute finish
 
   const badge = getEl('databadge').innerHTML;
@@ -76,6 +82,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     verdict.replace(/<[^>]+>/g, '').slice(0, 140));
   const table = getEl('compareTable').innerHTML;
   check('comparison table rendered', table.includes('Sharpe ratio') && table.includes('Max drawdown'));
+  // Regression: max drawdown is stored negative, so the SHALLOWER (less
+  // negative) drawdown wins. Medium: Classical -30.27% vs QAOA -16.60% -> QAOA.
+  check('Medium Max drawdown winner is QAOA (shallower)', winnerOf(table, 'Max drawdown') === 'QAOA',
+    'winner=' + winnerOf(table, 'Max drawdown'));
+  check('Medium Sharpe winner is Classical', winnerOf(table, 'Sharpe ratio') === 'Classical');
+  check('Medium Expected return winner is Classical', winnerOf(table, 'Expected return') === 'Classical');
+  check('Medium Volatility winner is QAOA (lower)', winnerOf(table, 'Volatility') === 'QAOA');
   const frontier = getEl('frontier').innerHTML;
   check('frontier SVG rendered', frontier.includes('<svg') && frontier.includes('polyline') && frontier.includes('circle'));
   const stats = getEl('statsTable').innerHTML;
@@ -93,6 +106,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     verdictLow.replace(/<[^>]+>/g, '').slice(0, 140));
   const clsLow = getEl('classicalCard').innerHTML;
   check('Low classical card is Min-Variance', clsLow.includes('Min-Variance'));
+  // Low: Classical -4.88% vs QAOA -17.66% -> Classical (shallower) wins.
+  const tableLow = getEl('compareTable').innerHTML;
+  check('Low Max drawdown winner is Classical (shallower)', winnerOf(tableLow, 'Max drawdown') === 'Classical',
+    'winner=' + winnerOf(tableLow, 'Max drawdown'));
+  check('Low Sharpe winner is QAOA', winnerOf(tableLow, 'Sharpe ratio') === 'QAOA');
+  check('Low Expected return winner is QAOA', winnerOf(tableLow, 'Expected return') === 'QAOA');
+  check('Low Volatility winner is Classical (lower)', winnerOf(tableLow, 'Volatility') === 'Classical');
 
   riskSeg.dispatch('click', { target: riskButtons[2] }); // high
   await sleep(800);
@@ -102,6 +122,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     verdictHigh.replace(/<[^>]+>/g, '').slice(0, 140));
   const clsHigh = getEl('classicalCard').innerHTML;
   check('High classical card is Max-Return', clsHigh.includes('Max-Return'));
+  // High: Classical -33.36% vs QAOA -25.53% -> QAOA (shallower) wins.
+  const tableHigh = getEl('compareTable').innerHTML;
+  check('High Max drawdown winner is QAOA (shallower)', winnerOf(tableHigh, 'Max drawdown') === 'QAOA',
+    'winner=' + winnerOf(tableHigh, 'Max drawdown'));
+  check('High Sharpe winner is Classical', winnerOf(tableHigh, 'Sharpe ratio') === 'Classical');
+  check('High Expected return winner is Classical', winnerOf(tableHigh, 'Expected return') === 'Classical');
+  check('High Volatility winner is QAOA (lower)', winnerOf(tableHigh, 'Volatility') === 'QAOA');
 
   // Exercise the amount input.
   const amount = getEl('amount');
