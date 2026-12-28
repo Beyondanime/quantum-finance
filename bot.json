@@ -1,0 +1,133 @@
+{
+ "updated_ct": "2026-12-28T15:06:14-06:00",
+ "mode": "forward_paper_only",
+ "live_orders": false,
+ "eval": false,
+ "data_source": "Yahoo ES=F delayed proxy (labeled)",
+ "api_env_names": {
+  "FINNHUB_API_KEY": "absent",
+  "MASSIVE_API_KEY": "absent",
+  "TWELVEDATA_API_KEY": "absent",
+  "DATABENTO_API_KEY": "absent",
+  "ALPACA_API_KEY": "absent"
+ },
+ "strategies": [
+  {
+   "strategy": "mes_orb15",
+   "n": 0,
+   "expectancy_r": null,
+   "total_r": 0,
+   "win_rate": null,
+   "first_half_r": null,
+   "second_half_r": null,
+   "kill_at": "n=100 if expectancy<=0",
+   "killed": false,
+   "topstep_gate": "+0.15R / 200+ trades, both halves +",
+   "topstep_gate_met": false
+  },
+  {
+   "strategy": "mes_nnfx15_stack",
+   "n": 0,
+   "expectancy_r": null,
+   "total_r": 0,
+   "win_rate": null,
+   "first_half_r": null,
+   "second_half_r": null,
+   "kill_at": "n=100 if expectancy<=0",
+   "killed": false,
+   "topstep_gate": "+0.15R / 200+ trades, both halves +",
+   "topstep_gate_met": false
+  }
+ ],
+ "last_close": {
+  "date": "2026-12-28",
+  "dry_run": false,
+  "added": [
+   {
+    "kind": "skipped",
+    "ts_ct": "2026-12-28T15:06:12-06:00",
+    "date": "2026-12-28",
+    "strategy": "mes_orb15",
+    "tag": "ORB15",
+    "side": "LONG",
+    "skip_reason": "orb_range_26.5pts_gt_20_max",
+    "orb_range_points": 26.5,
+    "dry_run": false,
+    "paper_only": true
+   },
+   {
+    "strategy": "mes_nnfx15_stack",
+    "tag": "NNFX",
+    "trades": 0,
+    "note": "no signal that day"
+   }
+  ]
+ },
+ "recent_events": [
+  {
+   "kind": "skipped",
+   "date": "2026-12-22",
+   "strategy": "mes_orb15",
+   "tag": "ORB15",
+   "side": "SHORT",
+   "skip_reason": "orb_range_20.25pts_gt_20_max"
+  },
+  {
+   "kind": "close_marker",
+   "date": "2026-12-22",
+   "strategy": "mes_orb15",
+   "tag": "ORB15",
+   "trades": 1
+  },
+  {
+   "kind": "close_marker",
+   "date": "2026-12-22",
+   "strategy": "mes_nnfx15_stack",
+   "tag": "NNFX",
+   "trades": 0
+  },
+  {
+   "kind": "close_marker",
+   "date": "2026-12-23",
+   "strategy": "mes_orb15",
+   "tag": "ORB15",
+   "trades": 0
+  },
+  {
+   "kind": "close_marker",
+   "date": "2026-12-23",
+   "strategy": "mes_nnfx15_stack",
+   "tag": "NNFX",
+   "trades": 0
+  },
+  {
+   "kind": "skipped",
+   "date": "2026-12-28",
+   "strategy": "mes_orb15",
+   "tag": "ORB15",
+   "side": "LONG",
+   "skip_reason": "orb_range_26.5pts_gt_20_max"
+  },
+  {
+   "kind": "close_marker",
+   "date": "2026-12-28",
+   "strategy": "mes_orb15",
+   "tag": "ORB15",
+   "trades": 1
+  },
+  {
+   "kind": "close_marker",
+   "date": "2026-12-28",
+   "strategy": "mes_nnfx15_stack",
+   "tag": "NNFX",
+   "trades": 0
+  }
+ ],
+ "risk_limits": {
+  "risk_per_trade_usd": 100,
+  "max_trades_per_day": 2,
+  "daily_loss_cap_r": -2,
+  "mes_usd_per_point": 5,
+  "skip_stop_over_points": 20
+ }
+}
